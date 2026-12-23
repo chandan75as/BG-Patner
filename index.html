@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<title>Baharagora Market - Partner Portal</title>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<style>
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.08)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:40px}
+.hd{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 16px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(30,124,224,.22)}
+.bl{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:50%;background:var(--w);overflow:hidden;border:2px solid rgba(255,255,255,.85)}.logo img{width:100%;height:100%;object-fit:cover}
+.out-btn{background:var(--w);color:var(--dng);border:none;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;display:none}
+.wrap{max-width:640px;margin:0 auto;padding:16px 13px}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
+.h2{font-size:16px;font-weight:800;margin-bottom:6px}.sub{font-size:12.5px;color:var(--mut);margin-bottom:14px;line-height:1.5}
+.fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.finp{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:11px;font-size:13.5px;background:var(--bg);outline:none}.finp:focus{border-color:var(--sky1);background:var(--w)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{width:100%;background:var(--sky1);color:var(--w);border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;cursor:pointer}.btn.grn{background:var(--grn)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sh)}.sval{font-size:17px;font-weight:800;color:var(--sky1)}.slbl{font-size:11px;color:var(--mut);font-weight:700;margin-top:2px}
+.st-item{padding:11px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--skyl);color:var(--sky1)}.pill.gold{background:var(--goldl);color:var(--gold)}.pill.grn{background:var(--grnl);color:var(--grnd)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:100}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="bl">
+    <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
+    <div><div style="font-size:16px;font-weight:800">BG Market Partner</div><div style="font-size:11px;opacity:.9">Store Onboarding Portal</div></div>
+  </div>
+  <button class="out-btn" id="outBtn" onclick="auth.signOut()">Logout</button>
+</header>
+
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",authDomain:"baharagora-market.firebaseapp.com",projectId:"baharagora-market",storageBucket:"baharagora-market.firebasestorage.app",messagingSenderId:"880763988361",appId:"1:880763988361:web:987f88ff6ee4acba955958",measurementId:"G-7J2D6YGGJY"};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600);};
+
+let curUser=null,partnerDoc=null,myStores=[];
+
+auth.onAuthStateChanged(u=>{
+  curUser=u;
+  document.getElementById("outBtn").style.display=u?"block":"none";
+  if(!u){renderLogin();return;}
+  db.collection("partners").doc(u.uid).onSnapshot(doc=>{
+    partnerDoc=doc.exists?{id:doc.id,...doc.data()}:null;
+    if(!partnerDoc)renderRegister();
+    else if(partnerDoc.isApproved!==true)renderPending();
+    else{loadMyStores();renderDashboard();}
+  });
+});
+
+function renderLogin(){
+  app.innerHTML=`<div class="card" style="text-align:center;padding:28px 18px">
+    <h2 class="h2">Partner Portal Login</h2>
+    <p class="sub">Baharagora Market par dukaanen jodein aur products add karein. Pehle 5 product bilkul free hain, uske baad har product ka Rs. 0.25 charge hoga.</p>
+    <button class="btn" onclick="auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())">Continue with Google</button>
+  </div>`;
+}
+
+function renderRegister(){
+  app.innerHTML=`<div class="card">
+    <h2 class="h2">Partner Approval Request</h2>
+    <p class="sub">Apni jaankari bharein. Admin approval milte hi aapka dashboard chalu ho jayega.</p>
+    <form onsubmit="submitPartnerReq(event)">
+      <div class="fg"><label class="fl">Full Name *</label><input id="pName" class="finp" value="${esc(curUser.displayName||"")}" required/></div>
+      <div class="fg"><label class="fl">Mobile Number (10 Digits) *</label><input id="pPhone" type="tel" maxlength="10" pattern="[0-9]{10}" class="finp" required/></div>
+      <div class="fg"><label class="fl">Area / Village in Baharagora *</label><input id="pArea" class="finp" placeholder="e.g. Main Market, Station Road" required/></div>
+      <button type="submit" class="btn grn">Send Request for Admin Approval</button>
+    </form>
+  </div>`;
+}
+
+async function submitPartnerReq(e){
+  e.preventDefault();
+  await db.collection("partners").doc(curUser.uid).set({
+    uid:curUser.uid,name:pName.value.trim(),email:curUser.email||"",phone:pPhone.value.trim(),area:pArea.value.trim(),
+    isApproved:false,status:"pending",storesAdded:0,paidProductsAdded:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  toast("Request Admin ko bhej di gayi!");
+}
+
+function renderPending(){
+  app.innerHTML=`<div class="card" style="text-align:center;padding:28px 18px;border:1.5px solid #FCD34D;background:#FFFDF5">
+    <span class="pill gold">Approval Pending</span>
+    <h2 class="h2" style="margin-top:10px">Admin Approval Baaki Hai</h2>
+    <p class="sub" style="margin-bottom:0">Namaste <strong>${esc(partnerDoc.name)}</strong>! Aapki partner request Admin Panel (Users &gt; Partners) mein bhej di gayi hai. Approve hote hi yeh page apne aap khul jayega.</p>
+  </div>`;
+}
+
+function loadMyStores(){
+  db.collection("stores").where("addedByPartner","==",curUser.uid).onSnapshot(snap=>{
+    myStores=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(partnerDoc&&partnerDoc.isApproved===true)renderDashboard();
+  });
+}
+
+function renderDashboard(){
+  const paid=Number(partnerDoc.paidProductsAdded||0),due=(paid*0.25).toFixed(2);
+  app.innerHTML=`
+    <div class="stat-row">
+      <div class="stat"><div class="sval">${myStores.length}</div><div class="slbl">Stores Added</div></div>
+      <div class="stat"><div class="sval">${paid}</div><div class="slbl">Paid Prods</div></div>
+      <div class="stat"><div class="sval">Rs. ${due}</div><div class="slbl">Rs. 0.25/Prod</div></div>
+    </div>
+
+    <div class="card">
+      <h2 class="h2">1. Add New Store</h2>
+      <p class="sub">Dukaan add karne ke baad Admin approval ke baad hi woh customer ko dikhegi.</p>
+      <form onsubmit="partnerAddStore(event)">
+        <div class="fg"><label class="fl">Store Name *</label><input id="psName" class="finp" required/></div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Category</label><select id="psCat" class="finp"><option value="Grocery">Grocery</option><option value="Restaurant">Hotel &amp; Restaurant</option><option value="Bakery">Bakery</option><option value="Beverages">Water &amp; Drinks</option><option value="Pharmacy">Medical</option><option value="Fresh">Fresh</option><option value="Electronics">Electronics</option></select></div>
+          <div class="fg"><label class="fl">Owner Phone *</label><input id="psPhone" type="tel" maxlength="10" class="finp" required/></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Area *</label><input id="psArea" class="finp" required/></div>
+          <div class="fg"><label class="fl">Logo URL (Optional)</label><input id="psLogo" type="url" class="finp" placeholder="https://..."/></div>
+        </div>
+        <button type="submit" class="btn">Add Store (Pending Admin Approval)</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="h2">2. Add Product to Store (First 5 Free, then Rs. 0.25)</h2>
+      ${myStores.length?`<form onsubmit="partnerAddProduct(event)">
+        <div class="fg"><label class="fl">Select Store *</label><select id="ppStore" class="finp">${myStores.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${(s.products||[]).length} prods)</option>`).join("")}</select></div>
+        <div class="fg"><label class="fl">Product Name *</label><input id="ppName" class="finp" required/></div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Price (Rs.) *</label><input id="ppPrice" type="number" min="1" class="finp" required/></div>
+          <div class="fg"><label class="fl">Unit (e.g. 1 kg, 1 pc) *</label><input id="ppUnit" class="finp" required/></div>
+        </div>
+        <div class="fg"><label class="fl">Image URL (Optional)</label><input id="ppImg" type="url" class="finp" placeholder="https://..."/></div>
+        <button type="submit" class="btn grn">Add Product</button>
+      </form>`:`<div style="font-size:12.5px;color:var(--mut)">Pehle upar se kam se kam 1 dukaan add karein.</div>`}
+    </div>
+
+    <div class="card">
+      <h2 class="h2">My Added Stores (${myStores.length})</h2>
+      ${myStores.length?myStores.map(s=>`<div class="st-item">
+        <div><strong style="font-size:13.5px">${esc(s.name)}</strong><div style="font-size:11.5px;color:var(--mut)">${esc(s.category)} • ${(s.products||[]).length} products</div></div>
+        <span class="pill ${s.isApproved?"grn":"gold"}">${s.isApproved?"Live":"Pending"}</span>
+      </div>`).join(""):`<div style="font-size:12.5px;color:var(--mut)">Abhi koi dukaan add nahi ki gayi hai.</div>`}
+    </div>`;
+}
+
+async function partnerAddStore(e){
+  e.preventDefault();
+  const sid="prt-"+Date.now();
+  await db.collection("stores").doc(sid).set({
+    id:sid,uid:sid,addedByPartner:curUser.uid,partnerName:partnerDoc.name,
+    name:psName.value.trim(),category:psCat.value,phone:psPhone.value.trim(),area:psArea.value.trim(),logo:psLogo.value.trim(),
+    time:"45 mins",minOrder:0,isApproved:false,status:"pending",isSuspended:false,products:[],
+    createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  await db.collection("partners").doc(curUser.uid).update({storesAdded:firebase.firestore.FieldValue.increment(1)});
+  toast("Store Admin Approval ke liye bheja gaya!");
+}
+
+async function partnerAddProduct(e){
+  e.preventDefault();
+  const sid=ppStore.value,st=myStores.find(x=>x.id===sid);if(!st)return;
+  const existing=Array.isArray(st.products)?st.products:[];
+  const isPaidSlot=existing.length>=5;
+  const prod={id:"prd-"+Date.now(),name:ppName.value.trim(),price:Number(ppPrice.value||0),unit:ppUnit.value.trim(),image:ppImg.value.trim(),addedByPartner:curUser.uid,partnerFeeDue:isPaidSlot?0.25:0,bazaar:false};
+  await db.collection("stores").doc(sid).update({products:[prod,...existing],updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  if(isPaidSlot){
+    await db.collection("partners").doc(curUser.uid).update({paidProductsAdded:firebase.firestore.FieldValue.increment(1)});
+    toast("Product added! (Rs. 0.25 partner fee logged)");
+  }else{
+    toast(`Product added FREE (${existing.length+1}/5)`);
+  }
+}
+</script>
+</body>
+</html>
