@@ -111,7 +111,7 @@ const PRT = {
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(window._pt);
-    window._pt = setTimeout(() => { t.style.display = "none"; }, 3000);
+    window._pt = setTimeout(() => { t.style.display = "none"; }, 3200);
   },
 
   applyLang() {
@@ -173,11 +173,37 @@ const PRT = {
   },
 
   async loginGoogle() {
+    this.toast("Google se connect ho raha hai...");
     try {
-      await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const res = await auth.signInWithPopup(provider);
+      if (res && res.user) {
+        this.toast("Login Safal! Aage badh raha hai...");
+        this.routeAfterLogin(res.user);
+      }
     } catch (e) {
-      this.toast("Login Error: " + (e.code || e.message));
-      alert("Login Error: " + (e.message || e.code));
+      if (e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request") {
+        // Fallback for mobile browsers that block popups
+        await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+      } else {
+        this.toast("Login Error: " + (e.code || e.message));
+        alert("Login Error: " + (e.code || e.message));
+      }
+    }
+  },
+
+  async routeAfterLogin(u) {
+    try {
+      const snap = await db.collection("partners").doc(u.uid).get();
+      const hasProfile = snap.exists && snap.data().phone && snap.data().area;
+      if (snap.exists) {
+        this.doc = { id: snap.id, ...snap.data() };
+        localStorage.setItem("prt_doc", JSON.stringify(this.doc));
+      }
+      location.href = hasProfile ? "home.html" : "profile.html";
+    } catch (err) {
+      // Even if Firestore read has a rule delay, NEVER stay stuck on index.html
+      location.href = "profile.html";
     }
   },
 
@@ -191,6 +217,10 @@ const PRT = {
     this.applyLang();
     const page = document.body.dataset.page;
 
+    auth.getRedirectResult().catch(e => {
+      if (e && e.message) this.toast("Redirect Error: " + e.code);
+    });
+
     auth.onAuthStateChanged(u => {
       this.user = u;
       const outBtn = document.getElementById("outBtn");
@@ -201,7 +231,13 @@ const PRT = {
         return;
       }
 
-      // Immediately show cached doc if available so screen is never blank
+      // Immediately route away from login page so user is NEVER stuck on index.html
+      if (page === "login") {
+        this.routeAfterLogin(u);
+        return;
+      }
+
+      // Immediately show cached doc if available
       if (page === "home" && this.doc && window.onPrtRender) window.onPrtRender();
       if (page === "profile" && window.onPrtRender) window.onPrtRender();
 
@@ -221,10 +257,6 @@ const PRT = {
           localStorage.removeItem("prt_doc");
         }
 
-        if (page === "login") {
-          location.href = hasProfile ? "home.html" : "profile.html";
-          return;
-        }
         if (page === "home" && !hasProfile) {
           location.href = "profile.html";
           return;
