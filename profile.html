@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<title>Profile - BG Market Partner</title>
+<style>
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.08)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);padding-bottom:84px}
+a{text-decoration:none;color:inherit}
+.hd{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:12px 15px 16px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;display:flex;align-items:center;justify-content:space-between}
+.bl{display:flex;align-items:center;gap:9px}.logo{width:42px;height:42px;border-radius:50%;background:var(--w);overflow:hidden;border:2px solid rgba(255,255,255,.85)}.logo img{width:100%;height:100%;object-fit:cover}
+.acts{display:flex;gap:5px}.tbtn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:var(--w);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer}.tbtn.w{background:var(--w);color:var(--sky1)}.tbtn.on{background:var(--grn);border-color:var(--grn);color:var(--w)}
+.wrap{max-width:640px;margin:0 auto;padding:15px 13px}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
+.h2{font-size:16.5px;font-weight:800;margin-bottom:4px}.sub{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.fg{margin-bottom:11px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:11px 12px;border:1.5px solid var(--bd);border-radius:11px;font-size:13.5px;background:var(--bg);outline:none}.finp:focus{border-color:var(--sky1);background:var(--w)}
+.btn{width:100%;background:var(--grn);color:var(--w);border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:4px}
+.out{width:100%;background:var(--dngt);color:var(--dng);border:1px solid #FECACA;border-radius:12px;padding:12px;font-size:13.5px;font-weight:800;cursor:pointer}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--w);border-top:1px solid var(--bd);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nbtn{border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:800}.nbtn.a{color:var(--sky1);background:var(--skyl)}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:200}
+</style>
+</head>
+<body data-page="profile">
+<header class="hd">
+  <div class="bl"><div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div><div style="font-size:15.5px;font-weight:800">BG Market Partner</div></div>
+  <div class="acts">
+    <button type="button" class="tbtn" id="spkBtn" onclick="PRT.speakPage()">सुनें</button>
+    <button type="button" class="tbtn w" id="langBtn" onclick="PRT.toggleLang()">English</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h2 class="h2" data-i18n="profTitle">पार्टनर प्रोफाइल जानकारी</h2>
+    <p class="sub" data-i18n="profSub">आगे बढ़ने के लिए अपनी सही जानकारी भरें:</p>
+    <form onsubmit="savePartnerProfile(event)">
+      <div class="fg"><label class="fl">Full Name *</label><input id="pfName" class="finp" required/></div>
+      <div class="fg"><label class="fl">Mobile Number (10 Digits) *</label><input id="pfPhone" type="tel" maxlength="10" pattern="[0-9]{10}" class="finp" placeholder="9876543210" required/></div>
+      <div class="fg"><label class="fl">WhatsApp Number (Optional)</label><input id="pfWa" type="tel" maxlength="10" class="finp" placeholder="Same as mobile"/></div>
+      <div class="fg"><label class="fl">Area / Village in Baharagora *</label><input id="pfArea" class="finp" placeholder="e.g. Main Market, Station Road" required/></div>
+      <div class="fg"><label class="fl">UPI ID for Commission (Optional)</label><input id="pfUpi" class="finp" placeholder="name@ybl / name@okaxis"/></div>
+      <button type="submit" class="btn" id="pfSaveBtn" data-i18n="saveProfBtn">जानकारी सेव करें और आगे बढ़ें</button>
+    </form>
+  </div>
+  <button type="button" class="out" onclick="PRT.logout()" data-i18n="logout">लॉगआउट</button>
+</main>
+
+<div class="toast" id="toast"></div>
+<nav class="bnav"><div class="bni">
+  <a href="profile.html" class="nbtn a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProfile">प्रोफाइल</span></a>
+  <a href="home.html" class="nbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navHome">होम</span></a>
+</div></nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="main.js"></script>
+<script>
+window.onPrtRender = function() {
+  const d = PRT.doc || {}, u = PRT.user || {};
+  pfName.value = d.name || u.displayName || "";
+  pfPhone.value = d.phone || "";
+  pfWa.value = d.whatsapp || "";
+  pfArea.value = d.area || "";
+  pfUpi.value = d.upiId || "";
+};
+
+async function savePartnerProfile(e) {
+  e.preventDefault();
+  if (!PRT.user) return;
+  pfSaveBtn.disabled = true;
+  const ex = PRT.doc || {};
+  const code = ex.referralCode || make6DigitCode();
+  try {
+    await db.collection("partners").doc(PRT.user.uid).set({
+      uid: PRT.user.uid,
+      email: PRT.user.email || "",
+      name: pfName.value.trim(),
+      phone: pfPhone.value.trim(),
+      whatsapp: pfWa.value.trim() || pfPhone.value.trim(),
+      area: pfArea.value.trim(),
+      upiId: pfUpi.value.trim(),
+      referralCode: code,
+      isApproved: ex.isApproved === true ? true : false,
+      status: ex.isApproved === true ? "active" : "pending",
+      storesAdded: Number(ex.storesAdded || 0),
+      paidProductsAdded: Number(ex.paidProductsAdded || 0),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    PRT.toast("Profile Saved! Code: " + code);
+    setTimeout(() => { location.href = "home.html"; }, 600);
+  } catch (err) {
+    pfSaveBtn.disabled = false;
+    alert(err.message);
+  }
+}
+</script>
+</body>
+</html>
