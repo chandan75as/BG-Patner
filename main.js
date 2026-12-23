@@ -99,8 +99,9 @@ const I18N = {
 const PRT = {
   lang: localStorage.getItem("prt_lang") || "hi",
   user: null,
-  doc: null,
+  doc: JSON.parse(localStorage.getItem("prt_doc") || "null"),
   myStores: [],
+  storesListening: false,
 
   t(k) { return (I18N[this.lang] && I18N[this.lang][k]) || I18N.hi[k] || k; },
 
@@ -108,9 +109,9 @@ const PRT = {
     const t = document.getElementById("toast");
     if (!t) return;
     t.textContent = msg;
-    t.classList.add("show");
+    t.style.display = "block";
     clearTimeout(window._pt);
-    window._pt = setTimeout(() => t.classList.remove("show"), 2500);
+    window._pt = setTimeout(() => { t.style.display = "none"; }, 3000);
   },
 
   applyLang() {
@@ -175,12 +176,14 @@ const PRT = {
     try {
       await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
     } catch (e) {
-      this.toast(e.message || "Login failed");
+      this.toast("Login Error: " + (e.code || e.message));
+      alert("Login Error: " + (e.message || e.code));
     }
   },
 
   async logout() {
     await auth.signOut();
+    localStorage.removeItem("prt_doc");
     location.href = "index.html";
   },
 
@@ -198,21 +201,26 @@ const PRT = {
         return;
       }
 
+      // Immediately show cached doc if available so screen is never blank
+      if (page === "home" && this.doc && window.onPrtRender) window.onPrtRender();
+      if (page === "profile" && window.onPrtRender) window.onPrtRender();
+
       db.collection("partners").doc(u.uid).onSnapshot(async snap => {
         const hasProfile = snap.exists && snap.data().phone && snap.data().area;
         if (snap.exists) {
           const d = snap.data();
           if (!d.referralCode && hasProfile) {
             const code = make6DigitCode();
-            await db.collection("partners").doc(u.uid).update({ referralCode: code });
+            try { await db.collection("partners").doc(u.uid).update({ referralCode: code }); } catch (e) {}
             d.referralCode = code;
           }
           this.doc = { id: snap.id, ...d };
+          localStorage.setItem("prt_doc", JSON.stringify(this.doc));
         } else {
           this.doc = null;
+          localStorage.removeItem("prt_doc");
         }
 
-        // First time login -> send to profile.html to fill details
         if (page === "login") {
           location.href = hasProfile ? "home.html" : "profile.html";
           return;
@@ -222,13 +230,21 @@ const PRT = {
           return;
         }
 
-        if (page === "home" && this.doc && this.doc.isApproved === true) {
+        if (page === "home" && this.doc && this.doc.isApproved === true && !this.storesListening) {
+          this.storesListening = true;
           db.collection("stores").where("addedByPartner", "==", u.uid).onSnapshot(sSnap => {
             this.myStores = sSnap.docs.map(x => ({ id: x.id, ...x.data() }));
             if (window.onPrtRender) window.onPrtRender();
-          });
+          }, err => this.toast("Stores Error: " + err.code));
         }
+
         if (window.onPrtRender) window.onPrtRender();
+      }, err => {
+        this.toast("Firestore Error: " + err.code);
+        const target = document.getElementById("homeApp") || document.querySelector(".wrap");
+        if (target && page === "home") {
+          target.innerHTML = `<div class="card" style="text-align:center;color:#DC2626"><strong>Database Error: ${esc(err.code)}</strong><p style="font-size:12.5px;margin-top:6px;color:#475569">${esc(err.message)}</p></div>`;
+        }
       });
     });
   }
