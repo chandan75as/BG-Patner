@@ -2,9 +2,10 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
 <title>Home - BG Market Partner</title>
 <style>
-:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.08)}
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.08)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--txt);padding-bottom:84px}
 a{text-decoration:none;color:inherit}
@@ -12,18 +13,34 @@ a{text-decoration:none;color:inherit}
 .bl{display:flex;align-items:center;gap:9px}.logo{width:42px;height:42px;border-radius:50%;background:var(--w);overflow:hidden;border:2px solid rgba(255,255,255,.85)}.logo img{width:100%;height:100%;object-fit:cover}
 .acts{display:flex;gap:5px}.tbtn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:var(--w);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer}.tbtn.w{background:var(--w);color:var(--sky1)}.tbtn.on{background:var(--grn);border-color:var(--grn);color:var(--w)}
 .wrap{max-width:640px;margin:0 auto;padding:15px 13px}
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid #BFDBFE;border-radius:18px;padding:10px 12px;margin-bottom:14px;box-shadow:var(--sh)}.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px}.inst-ico{width:42px;height:42px;border-radius:12px;overflow:hidden;border:1px solid var(--skyl);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-btn{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.inst-x{width:27px;height:27px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer}
 .ref-box{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:var(--w);border-radius:18px;padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(15,23,42,.18)}
 .ref-lbl{font-size:11px;font-weight:700;color:#93C5FD;text-transform:uppercase}.ref-code{font-size:28px;font-weight:800;letter-spacing:5px;color:#FFF;margin-top:2px}
 .ref-acts{display:flex;gap:7px}.rbtn{border:none;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer}.rbtn.c{background:#FFF;color:var(--sky1)}.rbtn.wa{background:var(--grn);color:#FFF}
 .card{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
 .h2{font-size:15.5px;font-weight:800;margin-bottom:10px}
 .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:12px 6px;text-align:center;box-shadow:var(--sh)}.sval{font-size:17px;font-weight:800;color:var(--sky1)}.slbl{font-size:11px;color:var(--mut);font-weight:700}
+.st-card{background:var(--bg);border:1px solid var(--bd);border-radius:15px;padding:13px;margin-bottom:10px}
+.st-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.st-thumb{width:46px;height:46px;border-radius:11px;background:var(--skyl);border:1px solid var(--bd);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}.st-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.st-acts{display:flex;flex-wrap:wrap;gap:6px}
+.sbtn{border:none;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
+.sbtn.sky{background:var(--sky1);color:#FFF}.sbtn.grn{background:var(--grn);color:#FFF}.sbtn.out{background:var(--w);color:var(--sky1);border:1px solid #BFDBFE}.sbtn.del{background:var(--dngt);color:var(--dng);border:1px solid #FECACA}
+.pdraw{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd);display:none}.pdraw.open{display:block}
+.pitem{background:var(--w);border:1px solid var(--bd);border-radius:11px;padding:8px 10px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pimg{width:38px;height:38px;border-radius:8px;object-fit:cover;background:#E2E8F0;flex-shrink:0}
+.pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--goldl);color:var(--gold)}.pill.grn{background:var(--grnl);color:var(--grnd)}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}.ov.open{display:flex}
+.ov-box{position:relative;width:100%;max-width:410px;max-height:90vh;overflow-y:auto;background:var(--w);border-radius:20px;padding:18px;border:2px solid var(--sky2)}
+.ov-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:16px;font-weight:800}
+.ov-x{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--bd);font-size:16px;font-weight:800;cursor:pointer}
 .fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.finp{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:11px;font-size:13.5px;background:var(--bg);outline:none}.fg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{width:100%;background:var(--sky1);color:var(--w);border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;cursor:pointer}.btn.g{background:var(--grn)}
-.st-item{padding:11px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}.pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--goldl);color:var(--gold)}.pill.grn{background:var(--grnl);color:var(--grnd)}
+.btn{width:100%;background:var(--grn);color:var(--w);border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--w);border-top:1px solid var(--bd);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}.bni{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nbtn{border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11.5px;font-weight:800}.nbtn.a{color:var(--sky1);background:var(--skyl)}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:200}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:250}
 </style>
 </head>
 <body data-page="home">
@@ -35,112 +52,289 @@ a{text-decoration:none;color:inherit}
   </div>
 </header>
 
-<main class="wrap" id="homeApp"></main>
+<main class="wrap">
+  <div class="inst-card" id="installBanner">
+    <div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt=""/></div><div><div style="font-size:13px;font-weight:800">BG Partner App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><button type="button" class="inst-btn" onclick="PRT.triggerInstall()">Install App</button><button type="button" class="inst-x" onclick="PRT.dismissInstall()">×</button></div>
+  </div>
+  <div id="homeApp"></div>
+</main>
+
+<!-- EDIT STORE MODAL -->
+<div class="ov" id="storeEditModal" onclick="this.classList.remove('open')">
+  <div class="ov-box" onclick="event.stopPropagation()">
+    <div class="ov-hd"><span>Edit Store Details</span><button type="button" class="ov-x" onclick="storeEditModal.classList.remove('open')">×</button></div>
+    <form onsubmit="saveStoreEdit(event)">
+      <input type="hidden" id="esId"/>
+      <div class="fg"><label class="fl">Store Name *</label><input id="esName" class="finp" required/></div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Category</label><select id="esCat" class="finp"><option value="Grocery">Grocery</option><option value="Restaurant">Hotel &amp; Restaurant</option><option value="Bakery">Bakery</option><option value="Beverages">Water &amp; Drinks</option><option value="Pharmacy">Medical</option><option value="Fresh">Fresh</option><option value="Electronics">Electronics</option></select></div>
+        <div class="fg"><label class="fl">Phone</label><input id="esPhone" class="finp"/></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Area</label><input id="esArea" class="finp"/></div>
+        <div class="fg"><label class="fl">Delivery Time</label><input id="esTime" class="finp" placeholder="45 mins"/></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Min Order (Rs.)</label><input type="number" id="esMin" class="finp" min="0"/></div>
+        <div class="fg"><label class="fl">Logo Image URL</label><input type="url" id="esLogo" class="finp" placeholder="https://..."/></div>
+      </div>
+      <button type="submit" class="btn">Save Store Changes</button>
+    </form>
+  </div>
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="ov" id="prodModal" onclick="this.classList.remove('open')">
+  <div class="ov-box" onclick="event.stopPropagation()">
+    <div class="ov-hd"><span id="pmTitle">Add Product</span><button type="button" class="ov-x" onclick="prodModal.classList.remove('open')">×</button></div>
+    <form onsubmit="saveProduct(event)">
+      <input type="hidden" id="pmStoreId"/>
+      <input type="hidden" id="pmIndex" value="-1"/>
+      <div class="fg"><label class="fl">Product Name *</label><input id="pmName" class="finp" required/></div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Price (Rs.) *</label><input type="number" id="pmPrice" class="finp" min="1" required/></div>
+        <div class="fg"><label class="fl">Unit (1 kg / 1 pc) *</label><input id="pmUnit" class="finp" required/></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Bulk Qty (Optional)</label><input type="number" id="pmBulkQty" class="finp" min="0"/></div>
+        <div class="fg"><label class="fl">Bulk Price (Rs.)</label><input type="number" id="pmBulkPrice" class="finp" min="0"/></div>
+      </div>
+      <div class="fg"><label class="fl">Category (Optional)</label><input id="pmCat" class="finp" placeholder="e.g. Biscuit, Oil, Rice"/></div>
+      <div class="fg"><label class="fl">Product Image URL</label><input type="url" id="pmImg" class="finp" placeholder="https://..."/></div>
+      <button type="submit" class="btn" id="pmSaveBtn">Save Product</button>
+    </form>
+  </div>
+</div>
+
+<!-- MANUAL INSTALL MODAL -->
+<div class="ov" id="iosInstallModal" onclick="this.classList.remove('open')">
+  <div class="ov-box" style="max-width:340px;text-align:center" onclick="event.stopPropagation()">
+    <img src="https://iili.io/oIW0Ilj.png" style="width:58px;height:58px;border-radius:14px;margin-bottom:8px"/>
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:6px">Install BG Partner App</h3>
+    <p style="font-size:13px;color:var(--mut)">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
+<!-- Bottom Nav: HOME on LEFT, PROFILE on RIGHT -->
 <nav class="bnav"><div class="bni">
-  <a href="profile.html" class="nbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProfile">प्रोफाइल</span></a>
   <a href="home.html" class="nbtn a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navHome">होम</span></a>
+  <a href="profile.html" class="nbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProfile">प्रोफाइल</span></a>
 </div></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="partner.js?v=1"></script>
+<script src="partner.js?v=3"></script>
 <script>
+const openDrawers = {};
+const STORE_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+
+function toggleStoreDrawer(sid) {
+  openDrawers[sid] = !openDrawers[sid];
+  window.onPrtRender();
+}
+
 window.onPrtRender = function() {
   const d = PRT.doc;
   if (!d) return;
-  const code = d.referralCode || "------";
   const approved = d.isApproved === true;
-  const paid = Number(d.paidProductsAdded || 0);
-  const due = (paid * 0.25).toFixed(2);
-  const stores = PRT.myStores || [];
 
-  const refBox = `
-    <div class="ref-box">
-      <div><div class="ref-lbl">${PRT.t("yourCodeLbl")}</div><div class="ref-code">${esc(code)}</div></div>
-      <div class="ref-acts">
-        <button type="button" class="rbtn c" onclick="PRT.copyCode('${esc(code)}')">${PRT.t("copyBtn")}</button>
-        <a class="rbtn wa" href="https://wa.me/?text=${encodeURIComponent("Baharagora Market Partner Referral Code: " + code)}" target="_blank">${PRT.t("shareBtn")}</a>
-      </div>
-    </div>`;
-
+  // Before Admin Approval -> ONLY Pending card, NO Referral Code!
   if (!approved) {
-    homeApp.innerHTML = refBox + `<div class="card" style="text-align:center;border:1.5px solid #FCD34D;background:#FFFDF5">
+    homeApp.innerHTML = `<div class="card" style="text-align:center;padding:28px 18px;border:1.5px solid #FCD34D;background:#FFFDF5">
       <span class="pill">${PRT.t("pendBadge")}</span>
-      <p style="font-size:13px;color:var(--mut);margin-top:10px">${PRT.t("pendDesc")}</p>
+      <h2 class="h2" style="margin-top:12px">${PRT.t("pendTitle")}</h2>
+      <p style="font-size:13px;color:var(--mut);line-height:1.55">${PRT.t("pendDesc")}</p>
     </div>`;
     return;
   }
 
-  homeApp.innerHTML = refBox + `
+  const code = d.referralCode || "------";
+  const paid = Number(d.paidProductsAdded || 0);
+  const due = (paid * 0.25).toFixed(2);
+  const stores = PRT.myStores || [];
+
+  homeApp.innerHTML = `
+    <div class="ref-box">
+      <div><div class="ref-lbl">${PRT.t("yourCodeLbl")}</div><div class="ref-code">${esc(code)}</div></div>
+      <div class="ref-acts">
+        <button type="button" class="rbtn c" onclick="PRT.copyCode('${esc(code)}')">${PRT.t("copyBtn")}</button>
+        <a class="rbtn wa" href="https://wa.me/?text=${encodeURIComponent("Baharagora Market par apni dukaan register karte waqt mera Sponsor Code dalein: " + code)}" target="_blank">${PRT.t("shareBtn")}</a>
+      </div>
+    </div>
+
     <div class="stat-row">
       <div class="stat"><div class="sval">${stores.length}</div><div class="slbl">${PRT.t("statStores")}</div></div>
       <div class="stat"><div class="sval">${paid}</div><div class="slbl">${PRT.t("statPaid")}</div></div>
       <div class="stat"><div class="sval">Rs. ${due}</div><div class="slbl">${PRT.t("statEarn")}</div></div>
     </div>
-    <div class="card">
-      <h2 class="h2">${PRT.t("addStoreT")}</h2>
-      <form onsubmit="addStore(event)">
-        <div class="fg"><label class="fl">Store Name *</label><input id="psName" class="finp" required/></div>
-        <div class="fg2">
-          <div class="fg"><label class="fl">Category</label><select id="psCat" class="finp"><option value="Grocery">Grocery</option><option value="Restaurant">Hotel &amp; Restaurant</option><option value="Bakery">Bakery</option><option value="Pharmacy">Medical</option><option value="Fresh">Fresh</option><option value="Electronics">Electronics</option></select></div>
-          <div class="fg"><label class="fl">Owner Phone *</label><input id="psPhone" type="tel" maxlength="10" class="finp" required/></div>
-        </div>
-        <div class="fg2">
-          <div class="fg"><label class="fl">Area *</label><input id="psArea" class="finp" required/></div>
-          <div class="fg"><label class="fl">Logo URL</label><input id="psLogo" type="url" class="finp" placeholder="https://..."/></div>
-        </div>
-        <button type="submit" class="btn">Add Store</button>
-      </form>
-    </div>
-    <div class="card">
-      <h2 class="h2">${PRT.t("addProdT")}</h2>
-      ${stores.length ? `<form onsubmit="addProd(event)">
-        <div class="fg"><label class="fl">Select Store *</label><select id="ppStore" class="finp">${stores.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${(s.products || []).length})</option>`).join("")}</select></div>
-        <div class="fg"><label class="fl">Product Name *</label><input id="ppName" class="finp" required/></div>
-        <div class="fg2">
-          <div class="fg"><label class="fl">Price (Rs.) *</label><input id="ppPrice" type="number" min="1" class="finp" required/></div>
-          <div class="fg"><label class="fl">Unit *</label><input id="ppUnit" class="finp" placeholder="1 kg / 1 pc" required/></div>
-        </div>
-        <div class="fg"><label class="fl">Image URL</label><input id="ppImg" type="url" class="finp" placeholder="https://..."/></div>
-        <button type="submit" class="btn g">Add Product</button>
-      </form>` : `<div style="font-size:12.5px;color:var(--mut)">Pehle upar se 1 dukaan add karein.</div>`}
-    </div>
+
     <div class="card">
       <h2 class="h2">${PRT.t("myStoresT")} (${stores.length})</h2>
-      ${stores.length ? stores.map(s => `<div class="st-item"><div><strong style="font-size:13.5px">${esc(s.name)}</strong><div style="font-size:11.5px;color:var(--mut)">${esc(s.category)} • ${(s.products || []).length} products</div></div><span class="pill ${s.isApproved ? "grn" : ""}">${s.isApproved ? "Live" : "Pending"}</span></div>`).join("") : `<div style="font-size:12.5px;color:var(--mut)">No stores added yet.</div>`}
+      ${!stores.length
+        ? `<div style="font-size:12.5px;color:var(--mut);text-align:center;padding:18px 8px;border:1px dashed var(--bd);border-radius:12px">${PRT.t("noStoresMsg")}</div>`
+        : stores.map(s => {
+            const prods = Array.isArray(s.products) ? s.products : [];
+            const isOpen = Boolean(openDrawers[s.id]);
+            return `
+              <div class="st-card">
+                <div class="st-top">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+                    <div class="st-thumb">${s.logo ? `<img src="${esc(s.logo)}" alt="" onerror="this.style.display='none'"/>` : STORE_SVG}</div>
+                    <div style="min-width:0">
+                      <div style="font-size:14.5px;font-weight:800">${esc(s.name)}</div>
+                      <div style="font-size:11.5px;color:var(--mut)">${esc(s.category || "General")} • ${esc(s.area || "Baharagora")} • ${prods.length} products</div>
+                    </div>
+                  </div>
+                  <span class="pill ${s.isApproved !== false && s.status !== "pending" ? "grn" : ""}">${s.isApproved !== false && s.status !== "pending" ? "Live" : "Pending"}</span>
+                </div>
+                <div class="st-acts">
+                  <button type="button" class="sbtn grn" onclick="openAddProd('${esc(s.id)}')">+ Add Product</button>
+                  <button type="button" class="sbtn sky" onclick="toggleStoreDrawer('${esc(s.id)}')">${isOpen ? "Hide Products" : `Products (${prods.length})`}</button>
+                  <button type="button" class="sbtn out" onclick="openEditStore('${esc(s.id)}')">Edit Store</button>
+                </div>
+                <div class="pdraw ${isOpen ? "open" : ""}">
+                  ${!prods.length
+                    ? `<div style="font-size:12px;color:var(--mut)">Is dukaan mein abhi koi product nahi hai.</div>`
+                    : prods.map((p, idx) => `
+                        <div class="pitem">
+                          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
+                            ${p.image ? `<img class="pimg" src="${esc(p.image)}" alt=""/>` : `<div class="pimg"></div>`}
+                            <div style="min-width:0">
+                              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div>
+                              <div style="font-size:11.5px;color:var(--mut)">${esc(p.unit || "")} • Rs. ${Number(p.price || 0)}</div>
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:5px;flex-shrink:0">
+                            <button type="button" class="sbtn out" onclick="openEditProd('${esc(s.id)}', ${idx})">Edit</button>
+                            <button type="button" class="sbtn del" onclick="deleteProd('${esc(s.id)}', ${idx})">Del</button>
+                          </div>
+                        </div>
+                      `).join("")}
+                </div>
+              </div>`;
+          }).join("")}
     </div>`;
 };
 
-async function addStore(e) {
-  e.preventDefault();
-  const sid = "prt-" + Date.now();
-  await db.collection("stores").doc(sid).set({
-    id: sid, uid: sid, addedByPartner: PRT.user.uid, partnerName: PRT.doc.name, partnerReferralCode: PRT.doc.referralCode || "",
-    name: psName.value.trim(), category: psCat.value, phone: psPhone.value.trim(), area: psArea.value.trim(), logo: psLogo.value.trim(),
-    time: "45 mins", minOrder: 0, isApproved: false, status: "pending", isSuspended: false, products: [],
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
-  await db.collection("partners").doc(PRT.user.uid).update({ storesAdded: firebase.firestore.FieldValue.increment(1) });
-  PRT.toast("Store Admin Approval ke liye bheja gaya!");
+function openEditStore(sid) {
+  const s = PRT.myStores.find(x => x.id === sid);
+  if (!s) return;
+  esId.value = sid;
+  esName.value = s.name || "";
+  esCat.value = s.category || "Grocery";
+  esPhone.value = s.phone || "";
+  esArea.value = s.area || "";
+  esTime.value = s.time || "45 mins";
+  esMin.value = Number(s.minOrder || 0);
+  esLogo.value = s.logo || "";
+  storeEditModal.classList.add("open");
 }
 
-async function addProd(e) {
+async function saveStoreEdit(e) {
   e.preventDefault();
-  const sid = ppStore.value, st = PRT.myStores.find(x => x.id === sid);
-  if (!st) return;
-  const ex = Array.isArray(st.products) ? st.products : [];
-  const isPaid = ex.length >= 5;
-  const prod = { id: "prd-" + Date.now(), name: ppName.value.trim(), price: Number(ppPrice.value || 0), unit: ppUnit.value.trim(), image: ppImg.value.trim(), addedByPartner: PRT.user.uid, partnerFeeDue: isPaid ? 0.25 : 0, bazaar: false };
-  await db.collection("stores").doc(sid).update({ products: [prod, ...ex], updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-  if (isPaid) {
-    await db.collection("partners").doc(PRT.user.uid).update({ paidProductsAdded: firebase.firestore.FieldValue.increment(1) });
-    PRT.toast("Product added! (Rs. 0.25 fee logged)");
-  } else {
-    PRT.toast(`Product added FREE (${ex.length + 1}/5)`);
-  }
+  const sid = esId.value;
+  if (!sid) return;
+  try {
+    await db.collection("stores").doc(sid).update({
+      name: esName.value.trim(),
+      category: esCat.value,
+      phone: esPhone.value.trim(),
+      area: esArea.value.trim(),
+      time: esTime.value.trim() || "45 mins",
+      minOrder: Number(esMin.value || 0),
+      logo: esLogo.value.trim(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    storeEditModal.classList.remove("open");
+    PRT.toast("Store details updated!");
+  } catch (err) { alert(err.message); }
+}
+
+function openAddProd(sid) {
+  pmStoreId.value = sid;
+  pmIndex.value = "-1";
+  pmTitle.textContent = "Add New Product";
+  pmName.value = ""; pmPrice.value = ""; pmUnit.value = ""; pmBulkQty.value = ""; pmBulkPrice.value = ""; pmCat.value = ""; pmImg.value = "";
+  prodModal.classList.add("open");
+}
+
+function openEditProd(sid, idx) {
+  const s = PRT.myStores.find(x => x.id === sid);
+  if (!s || !s.products || !s.products[idx]) return;
+  const p = s.products[idx];
+  pmStoreId.value = sid;
+  pmIndex.value = idx;
+  pmTitle.textContent = "Edit Product";
+  pmName.value = p.name || "";
+  pmPrice.value = Number(p.price || 0);
+  pmUnit.value = p.unit || "";
+  pmBulkQty.value = p.bulkQty || "";
+  pmBulkPrice.value = p.bulkPrice || "";
+  pmCat.value = p.category || "";
+  pmImg.value = p.image || "";
+  prodModal.classList.add("open");
+}
+
+async function saveProduct(e) {
+  e.preventDefault();
+  const sid = pmStoreId.value;
+  const idx = Number(pmIndex.value);
+  const s = PRT.myStores.find(x => x.id === sid);
+  if (!s) return;
+
+  const ex = Array.isArray(s.products) ? [...s.products] : [];
+  const isNew = idx < 0;
+  const isPaidSlot = isNew && ex.length >= 5;
+
+  const obj = {
+    ...(isNew ? { id: "prd-" + Date.now(), addedByPartner: PRT.user.uid, partnerFeeDue: isPaidSlot ? 0.25 : 0, bazaar: false } : ex[idx]),
+    name: pmName.value.trim(),
+    price: Number(pmPrice.value || 0),
+    unit: pmUnit.value.trim(),
+    bulkQty: pmBulkQty.value ? Number(pmBulkQty.value) : 0,
+    bulkPrice: pmBulkPrice.value ? Number(pmBulkPrice.value) : 0,
+    category: pmCat.value.trim(),
+    image: pmImg.value.trim()
+  };
+
+  if (isNew) ex.unshift(obj);
+  else ex[idx] = obj;
+
+  try {
+    await db.collection("stores").doc(sid).update({
+      products: ex,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    if (isPaidSlot) {
+      await db.collection("partners").doc(PRT.user.uid).update({
+        paidProductsAdded: firebase.firestore.FieldValue.increment(1)
+      });
+      PRT.toast("Product Added! (Rs. 0.25 commission logged)");
+    } else if (isNew) {
+      PRT.toast(`Product Added FREE (${ex.length}/5)`);
+    } else {
+      PRT.toast("Product Updated!");
+    }
+    prodModal.classList.remove("open");
+  } catch (err) { alert(err.message); }
+}
+
+async function deleteProd(sid, idx) {
+  const s = PRT.myStores.find(x => x.id === sid);
+  if (!s || !s.products || !s.products[idx]) return;
+  if (!confirm(`Delete "${s.products[idx].name}"?`)) return;
+  const updated = s.products.filter((_, i) => i !== idx);
+  try {
+    await db.collection("stores").doc(sid).update({
+      products: updated,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    PRT.toast("Product Deleted");
+  } catch (err) { alert(err.message); }
 }
 </script>
 </body>
