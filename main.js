@@ -111,7 +111,7 @@ const PRT = {
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(window._pt);
-    window._pt = setTimeout(() => { t.style.display = "none"; }, 3200);
+    window._pt = setTimeout(() => { t.style.display = "none"; }, 3000);
   },
 
   applyLang() {
@@ -178,12 +178,11 @@ const PRT = {
       const provider = new firebase.auth.GoogleAuthProvider();
       const res = await auth.signInWithPopup(provider);
       if (res && res.user) {
-        this.toast("Login Safal! Aage badh raha hai...");
+        this.toast("Login Safal! Redirecting...");
         this.routeAfterLogin(res.user);
       }
     } catch (e) {
       if (e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request") {
-        // Fallback for mobile browsers that block popups
         await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
       } else {
         this.toast("Login Error: " + (e.code || e.message));
@@ -200,17 +199,16 @@ const PRT = {
         this.doc = { id: snap.id, ...snap.data() };
         localStorage.setItem("prt_doc", JSON.stringify(this.doc));
       }
-      location.href = hasProfile ? "home.html" : "profile.html";
+      window.location.replace(hasProfile ? "home.html" : "profile.html");
     } catch (err) {
-      // Even if Firestore read has a rule delay, NEVER stay stuck on index.html
-      location.href = "profile.html";
+      window.location.replace("profile.html");
     }
   },
 
   async logout() {
     await auth.signOut();
     localStorage.removeItem("prt_doc");
-    location.href = "index.html";
+    window.location.replace("index.html");
   },
 
   init() {
@@ -227,17 +225,15 @@ const PRT = {
       if (outBtn) outBtn.style.display = u ? "inline-flex" : "none";
 
       if (!u) {
-        if (page !== "login") location.href = "index.html";
+        if (page !== "login") window.location.replace("index.html");
         return;
       }
 
-      // Immediately route away from login page so user is NEVER stuck on index.html
       if (page === "login") {
         this.routeAfterLogin(u);
         return;
       }
 
-      // Immediately show cached doc if available
       if (page === "home" && this.doc && window.onPrtRender) window.onPrtRender();
       if (page === "profile" && window.onPrtRender) window.onPrtRender();
 
@@ -258,7 +254,7 @@ const PRT = {
         }
 
         if (page === "home" && !hasProfile) {
-          location.href = "profile.html";
+          window.location.replace("profile.html");
           return;
         }
 
@@ -273,10 +269,6 @@ const PRT = {
         if (window.onPrtRender) window.onPrtRender();
       }, err => {
         this.toast("Firestore Error: " + err.code);
-        const target = document.getElementById("homeApp") || document.querySelector(".wrap");
-        if (target && page === "home") {
-          target.innerHTML = `<div class="card" style="text-align:center;color:#DC2626"><strong>Database Error: ${esc(err.code)}</strong><p style="font-size:12.5px;margin-top:6px;color:#475569">${esc(err.message)}</p></div>`;
-        }
       });
     });
   }
