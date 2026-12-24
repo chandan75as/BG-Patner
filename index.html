@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
 <title>Baharagora Market - Partner Portal</title>
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 6px 20px rgba(30,124,224,.09)}
@@ -11,6 +12,9 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:36px;
 .bl{display:flex;align-items:center;gap:9px}.logo{width:42px;height:42px;border-radius:50%;background:var(--w);overflow:hidden;border:2px solid rgba(255,255,255,.85)}.logo img{width:100%;height:100%;object-fit:cover;display:block}
 .acts{display:flex;gap:6px}.tbtn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:var(--w);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer}.tbtn.w{background:var(--w);color:var(--sky1)}.tbtn.on{background:var(--grn);border-color:var(--grn);color:var(--w)}
 .wrap{max-width:640px;margin:0 auto;padding:16px 13px}
+.inst-card{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--w);border:1.5px solid #BFDBFE;border-radius:18px;padding:10px 12px;margin-bottom:14px;box-shadow:var(--sh)}.inst-card.v{display:flex}
+.inst-l{display:flex;align-items:center;gap:10px}.inst-ico{width:42px;height:42px;border-radius:12px;overflow:hidden;border:1px solid var(--skyl);flex-shrink:0}.inst-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.inst-btn{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.inst-x{width:27px;height:27px;border-radius:50%;border:none;background:#F1F5F9;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer}
 .err-bar{display:none;background:#FEF2F2;border:1.5px solid #DC2626;color:#991B1B;padding:12px;border-radius:14px;font-size:13px;font-weight:700;margin-bottom:14px;text-align:center}
 .hero{background:linear-gradient(145deg,#0F172A 0%,#1E3A8A 55%,#1E7CE0 100%);color:var(--w);border-radius:24px;padding:24px 18px;text-align:center;margin-bottom:14px;box-shadow:0 14px 32px rgba(30,124,224,.24)}
 .hero-logo{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;border:3px solid rgba(255,255,255,.88);background:var(--w);overflow:hidden}.hero-logo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -24,6 +28,9 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:36px;
 .fico{width:36px;height:36px;border-radius:10px;background:var(--skyl);color:var(--sky1);display:flex;align-items:center;justify-content:center;flex-shrink:0}.fico.g{background:var(--grnl);color:var(--grnd)}.fico.au{background:var(--goldl);color:var(--gold)}
 .step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);font-size:13px;font-weight:700}.step:last-child{border-bottom:none}
 .snum{width:24px;height:24px;border-radius:50%;background:var(--sky1);color:var(--w);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:200;display:none;align-items:center;justify-content:center;padding:18px}.ov.open{display:flex}
+.ov-box{position:relative;width:100%;max-width:360px;background:var(--w);border-radius:20px;padding:20px;text-align:center;border:2px solid var(--sky2)}
+.ov-x{position:absolute;top:-12px;right:-10px;width:34px;height:34px;border-radius:50%;background:#0F172A;color:#FFF;border:2px solid #FFF;font-size:18px;font-weight:800;cursor:pointer}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:100}
 </style>
 </head>
@@ -37,14 +44,19 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:36px;
 </header>
 
 <main class="wrap">
+  <div class="inst-card" id="installBanner">
+    <div class="inst-l"><div class="inst-ico"><img src="https://iili.io/oIW0Ilj.png" alt=""/></div><div><div style="font-size:13px;font-weight:800">BG Partner App</div><div style="font-size:11px;color:var(--mut)">Install on Home Screen</div></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><button type="button" class="inst-btn" onclick="PRT.triggerInstall()">Install App</button><button type="button" class="inst-x" onclick="PRT.dismissInstall()">×</button></div>
+  </div>
+
   <div class="err-bar" id="jsErrBar">Error: partner.js file nahi mili! GitHub repo mein file ka naam exact "partner.js" (small letters) rakhein.</div>
 
   <section class="hero">
     <div class="hero-logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
     <span class="pill" data-i18n="heroPill">Baharagora Market Partner Program</span>
     <h1 class="htt" data-i18n="heroTitle">बहरागोड़ा की दुकानों को ऑनलाइन लाएं और कमाई करें</h1>
-    <p class="hsub" data-i18n="heroSub">अपने क्षेत्र के दुकानदारों को जोड़ें, उनके प्रोडक्ट्स लिस्ट करें और हर नए प्रोडक्ट पर सीधी कमीशन पाएं।</p>
-    <button type="button" class="gbtn" onclick="window.PRT ? PRT.loginGoogle() : alert('partner.js load nahi hua! GitHub me file name partner.js check karein.')">
+    <p class="hsub" data-i18n="heroSub">दुकानदारों को अपना 6-अंकों का स्पॉन्सर कोड दें, उनके प्रोडक्ट्स मैनेज करें और हर नए प्रोडक्ट पर सीधी कमीशन पाएं।</p>
+    <button type="button" class="gbtn" onclick="window.PRT ? PRT.loginGoogle() : alert('partner.js load nahi hua!')">
       <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg>
       <span data-i18n="loginBtn">Google से लॉगिन करें (Start Now)</span>
     </button>
@@ -53,25 +65,34 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:36px;
   <section class="card">
     <h2 class="h2" data-i18n="benTitle">पार्टनर बनने के फायदे</h2>
     <div class="fgrid">
-      <div class="fitem"><div class="fico g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben1T">पहले 5 प्रोडक्ट FREE</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben1D">हर नई दुकान के पहले 5 प्रोडक्ट बिना किसी शुल्क के जोड़ें।</div></div></div>
+      <div class="fitem"><div class="fico g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben1T">पहले 5 प्रोडक्ट FREE</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben1D">हर जुड़ी हुई दुकान के पहले 5 प्रोडक्ट बिना किसी शुल्क के जोड़ें।</div></div></div>
       <div class="fitem"><div class="fico au"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben2T">₹0.25 प्रति प्रोडक्ट कमाई</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben2D">5 प्रोडक्ट के बाद हर नए प्रोडक्ट पर ₹0.25 कमीशन जुड़ती है।</div></div></div>
-      <div class="fitem"><div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben3T">6-अंकों का रेफरल कोड</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben3D">रजिस्टर करते ही आपका पर्सनल 6-digit कोड मिल जाएगा।</div></div></div>
-      <div class="fitem"><div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben4T">सुरक्षित एडमिन अप्रूवल</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben4D">आपकी जानकारी और दुकान को एडमिन वेरिफाई करके लाइव करता है।</div></div></div>
+      <div class="fitem"><div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben3T">अप्रूवल पर 6-अंकों का कोड</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben3D">एडमिन अप्रूव करते ही आपका पर्सनल 6-digit स्पॉन्सर कोड चालू हो जाएगा।</div></div></div>
+      <div class="fitem"><div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben4T">दुकान का पूरा कंट्रोल</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben4D">जो दुकानदार आपका कोड डालेंगे, उनके प्रोडक्ट्स और डिटेल्स आप एडिट कर पाएंगे।</div></div></div>
     </div>
   </section>
 
   <section class="card">
     <h2 class="h2" data-i18n="stepTitle">कैसे शुरू करें? (3 आसान स्टेप्स)</h2>
     <div class="step"><div class="snum">1</div><span data-i18n="step1">Google से लॉगिन करें और अपनी प्रोफाइल जानकारी भरें।</span></div>
-    <div class="step"><div class="snum">2</div><span data-i18n="step2">आपका 6-अंकों का यूनिक Referral Code जनरेट होगा।</span></div>
-    <div class="step"><div class="snum">3</div><span data-i18n="step3">Admin Approval के बाद दुकान और प्रोडक्ट जोड़कर कमाई शुरू करें।</span></div>
+    <div class="step"><div class="snum">2</div><span data-i18n="step2">एडमिन अप्रूवल के बाद आपका 6-अंकों का Referral Code मिल जाएगा।</span></div>
+    <div class="step"><div class="snum">3</div><span data-i18n="step3">दुकानदार रजिस्ट्रेशन में आपका कोड डालेंगे और आप उनके प्रोडक्ट्स मैनेज कर पाएंगे।</span></div>
   </section>
 </main>
+
+<div class="ov" id="iosInstallModal" onclick="this.classList.remove('open')">
+  <div class="ov-box" onclick="event.stopPropagation()">
+    <button type="button" class="ov-x" onclick="iosInstallModal.classList.remove('open')">×</button>
+    <img src="https://iili.io/oIW0Ilj.png" style="width:58px;height:58px;border-radius:14px;margin-bottom:8px"/>
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:6px">Install BG Partner App</h3>
+    <p style="font-size:13px;color:var(--mut)">Browser ka <strong>Menu (⋮)</strong> ya <strong>Share</strong> dabayein aur <strong>"Add to Home screen"</strong> chunein.</p>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="partner.js?v=2" onerror="document.getElementById('jsErrBar').style.display='block'"></script>
+<script src="partner.js?v=3" onerror="document.getElementById('jsErrBar').style.display='block'"></script>
 </body>
 </html>
