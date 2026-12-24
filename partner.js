@@ -8,12 +8,30 @@ const firebaseConfig = {
   measurementId: "G-7J2D6YGGJY"
 };
 
-if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+let auth = null;
+let db = null;
+try {
+  if (typeof firebase !== "undefined") {
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  }
+} catch (e) {
+  console.error("Firebase init error:", e);
+}
 
 const make6DigitCode = () => String(Math.floor(100000 + Math.random() * 900000));
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+function safeGetDoc() {
+  try {
+    const raw = localStorage.getItem("prt_doc");
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    localStorage.removeItem("prt_doc");
+    return null;
+  }
+}
 
 const I18N = {
   hi: {
@@ -99,7 +117,7 @@ const I18N = {
 const PRT = {
   lang: localStorage.getItem("prt_lang") || "hi",
   user: null,
-  doc: JSON.parse(localStorage.getItem("prt_doc") || "null"),
+  doc: safeGetDoc(),
   myStores: [],
   storesListening: false,
 
@@ -130,7 +148,7 @@ const PRT = {
   },
 
   toggleLang() {
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
     this.lang = this.lang === "hi" ? "en" : "hi";
     localStorage.setItem("prt_lang", this.lang);
     this.applyLang();
@@ -173,6 +191,10 @@ const PRT = {
   },
 
   async loginGoogle() {
+    if (!auth) {
+      alert("Firebase load nahi hua! Internet check karke refresh karein.");
+      return;
+    }
     this.toast("Google se connect ho raha hai...");
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -206,13 +228,14 @@ const PRT = {
   },
 
   async logout() {
-    await auth.signOut();
+    if (auth) await auth.signOut();
     localStorage.removeItem("prt_doc");
     window.location.replace("index.html");
   },
 
   init() {
     this.applyLang();
+    if (!auth || !db) return;
     const page = document.body.dataset.page;
 
     auth.getRedirectResult().catch(e => {
@@ -275,4 +298,8 @@ const PRT = {
 };
 
 window.PRT = PRT;
-document.addEventListener("DOMContentLoaded", () => PRT.init());
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => PRT.init());
+} else {
+  PRT.init();
+}
