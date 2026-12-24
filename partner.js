@@ -39,36 +39,36 @@ const I18N = {
     speakBtn: "सुनें",
     stopBtn: "रोकें",
     logout: "लॉगआउट",
-    navProfile: "प्रोफाइल",
     navHome: "होम",
+    navProfile: "प्रोफाइल",
     heroPill: "Baharagora Market Partner Program",
     heroTitle: "बहरागोड़ा की दुकानों को ऑनलाइन लाएं और कमाई करें",
-    heroSub: "अपने क्षेत्र के दुकानदारों को जोड़ें, उनके प्रोडक्ट्स लिस्ट करें और हर नए प्रोडक्ट पर सीधी कमीशन पाएं।",
+    heroSub: "दुकानदारों को अपना 6-अंकों का स्पॉन्सर कोड दें, उनके प्रोडक्ट्स मैनेज करें और हर नए प्रोडक्ट पर सीधी कमीशन पाएं।",
     loginBtn: "Google से लॉगिन करें (Start Now)",
     benTitle: "पार्टनर बनने के फायदे",
     ben1T: "पहले 5 प्रोडक्ट FREE",
-    ben1D: "हर नई दुकान के पहले 5 प्रोडक्ट बिना किसी शुल्क के जोड़ें।",
+    ben1D: "हर जुड़ी हुई दुकान के पहले 5 प्रोडक्ट बिना किसी शुल्क के जोड़ें।",
     ben2T: "₹0.25 प्रति प्रोडक्ट कमाई",
     ben2D: "5 प्रोडक्ट के बाद हर नए प्रोडक्ट पर ₹0.25 कमीशन जुड़ती है।",
-    ben3T: "6-अंकों का रेफरल कोड",
-    ben3D: "रजिस्टर करते ही आपका पर्सनल 6-digit कोड मिल जाएगा।",
-    ben4T: "सुरक्षित एडमिन अप्रूवल",
-    ben4D: "आपकी जानकारी और दुकान को एडमिन वेरिफाई करके लाइव करता है।",
+    ben3T: "अप्रूवल पर 6-अंकों का कोड",
+    ben3D: "एडमिन अप्रूव करते ही आपका पर्सनल 6-digit स्पॉन्सर कोड चालू हो जाएगा।",
+    ben4T: "दुकान का पूरा कंट्रोल",
+    ben4D: "जो दुकानदार आपका कोड डालेंगे, उनके प्रोडक्ट्स और डिटेल्स आप एडिट कर पाएंगे।",
     stepTitle: "कैसे शुरू करें? (3 आसान स्टेप्स)",
     step1: "Google से लॉगिन करें और अपनी प्रोफाइल जानकारी भरें।",
-    step2: "आपका 6-अंकों का यूनिक Referral Code जनरेट होगा।",
-    step3: "Admin Approval के बाद दुकान और प्रोडक्ट जोड़कर कमाई शुरू करें।",
-    yourCodeLbl: "आपका रेफरल कोड (Your Code)",
+    step2: "एडमिन अप्रूवल के बाद आपका 6-अंकों का Referral Code मिल जाएगा।",
+    step3: "दुकानदार रजिस्ट्रेशन में आपका कोड डालेंगे और आप उनके प्रोडक्ट्स मैनेज कर पाएंगे।",
+    yourCodeLbl: "आपका स्पॉन्सर / रेफरल कोड",
     copyBtn: "कॉपी",
     shareBtn: "शेयर",
-    pendBadge: "एडमिन अप्रूवल बाकी है",
-    pendDesc: "आपकी पार्टनर रिक्वेस्ट एडमिन के पास भेजी गई है। अप्रूव होते ही आप दुकान और प्रोडक्ट जोड़ पाएंगे।",
-    statStores: "दुकानें",
+    pendBadge: "एडमिन अप्रूवल पेंडिंग है",
+    pendTitle: "अप्रूवल का इंतज़ार करें",
+    pendDesc: "आपकी पार्टनर रिक्वेस्ट एडमिन के पास भेज दी गई है। जैसे ही एडमिन आपको अप्रूव करेंगे, आपका 6-अंकों का रेफरल कोड यहाँ दिखने लगेगा।",
+    statStores: "जुड़ी दुकानें",
     statPaid: "पेड प्रोडक्ट",
     statEarn: "कमीशन (₹0.25)",
-    addStoreT: "1. नई दुकान जोड़ें",
-    addProdT: "2. दुकान में प्रोडक्ट जोड़ें (पहले 5 FREE)",
-    myStoresT: "मेरी जोड़ी गई दुकानें",
+    myStoresT: "मेरे कोड से जुड़ी दुकानें",
+    noStoresMsg: "अभी तक किसी दुकानदार ने आपका 6-अंकों का कोड नहीं डाला है। ऊपर से अपना कोड शेयर करें।",
     profTitle: "पार्टनर प्रोफाइल जानकारी",
     profSub: "आगे बढ़ने के लिए अपनी सही जानकारी भरें:",
     saveProfBtn: "जानकारी सेव करें और आगे बढ़ें"
@@ -78,36 +78,36 @@ const I18N = {
     speakBtn: "Listen",
     stopBtn: "Stop",
     logout: "Logout",
-    navProfile: "Profile",
     navHome: "Home",
+    navProfile: "Profile",
     heroPill: "Baharagora Market Partner Program",
     heroTitle: "Bring Baharagora Shops Online & Earn",
-    heroSub: "Onboard local shops, list their products, and earn commission on every additional product.",
+    heroSub: "Share your 6-digit sponsor code with shopkeepers, manage their products, and earn commission.",
     loginBtn: "Continue with Google (Start Now)",
     benTitle: "Partner Benefits",
     ben1T: "First 5 Products FREE",
-    ben1D: "Add the first 5 products of every new store for free.",
+    ben1D: "Add the first 5 products of every connected store for free.",
     ben2T: "Rs. 0.25 Per Product",
     ben2D: "After 5 products, earn Rs. 0.25 commission per product.",
-    ben3T: "6-Digit Referral Code",
-    ben3D: "Get your unique 6-digit personal code after registration.",
-    ben4T: "Safe Admin Approval",
-    ben4D: "Every partner and store is verified before going live.",
+    ben3T: "6-Digit Code After Approval",
+    ben3D: "Your unique 6-digit sponsor code activates once Admin approves you.",
+    ben4T: "Full Store Management",
+    ben4D: "Edit store details and add/edit/delete products of connected shops.",
     stepTitle: "How to Start? (3 Easy Steps)",
     step1: "Sign in with Google and complete your profile details.",
-    step2: "Get your unique 6-digit Referral Code automatically.",
-    step3: "After Admin Approval, add stores & products to earn.",
-    yourCodeLbl: "Your Referral Code",
+    step2: "Get your 6-digit Referral Code once Admin approves you.",
+    step3: "Shopkeepers enter your code while registering, connecting their shop to you.",
+    yourCodeLbl: "Your Sponsor / Referral Code",
     copyBtn: "Copy",
     shareBtn: "Share",
     pendBadge: "Admin Approval Pending",
-    pendDesc: "Your partner request has been sent to Admin. Once approved, you can add stores & products here.",
-    statStores: "Stores",
+    pendTitle: "Waiting for Admin Approval",
+    pendDesc: "Your partner request has been sent to Admin. Once approved, your 6-digit referral code will appear here.",
+    statStores: "Connected Stores",
     statPaid: "Paid Prods",
     statEarn: "Earnings",
-    addStoreT: "1. Add New Store",
-    addProdT: "2. Add Product to Store (First 5 FREE)",
-    myStoresT: "My Added Stores",
+    myStoresT: "Stores Connected via Your Code",
+    noStoresMsg: "No shopkeeper has entered your 6-digit code yet. Share your code above to connect stores.",
     profTitle: "Partner Profile Details",
     profSub: "Fill your correct details to continue:",
     saveProfBtn: "Save Details & Continue"
@@ -119,7 +119,8 @@ const PRT = {
   user: null,
   doc: safeGetDoc(),
   myStores: [],
-  storesListening: false,
+  listeningCode: "",
+  deferredPrompt: null,
 
   t(k) { return (I18N[this.lang] && I18N[this.lang][k]) || I18N.hi[k] || k; },
 
@@ -130,6 +131,41 @@ const PRT = {
     t.style.display = "block";
     clearTimeout(window._pt);
     window._pt = setTimeout(() => { t.style.display = "none"; }, 3000);
+  },
+
+  initPWA() {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const banner = document.getElementById("installBanner");
+    if (banner && !isStandalone && sessionStorage.getItem("prt_inst_dismissed") !== "1") {
+      banner.classList.add("v");
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      this.deferredPrompt = e;
+      if (banner && !isStandalone) banner.classList.add("v");
+    });
+  },
+
+  async triggerInstall() {
+    if (this.deferredPrompt) {
+      this.deferredPrompt.prompt();
+      await this.deferredPrompt.userChoice;
+      this.deferredPrompt = null;
+      const b = document.getElementById("installBanner");
+      if (b) b.classList.remove("v");
+    } else {
+      const m = document.getElementById("iosInstallModal");
+      if (m) m.classList.add("open");
+    }
+  },
+
+  dismissInstall() {
+    const b = document.getElementById("installBanner");
+    if (b) b.classList.remove("v");
+    sessionStorage.setItem("prt_inst_dismissed", "1");
   },
 
   applyLang() {
@@ -166,17 +202,22 @@ const PRT = {
     let txt = "";
     if (page === "login") {
       txt = this.lang === "hi"
-        ? "बहरागोड़ा मार्केट पार्टनर पोर्टल में आपका स्वागत है। पहले 5 प्रोडक्ट बिल्कुल फ्री हैं और उसके बाद हर नए प्रोडक्ट पर पच्चीस पैसे कमीशन मिलती है। शुरू करने के लिए गूगल से लॉगिन करें।"
-        : "Welcome to Baharagora Market Partner Portal. First 5 products are free, then earn 25 paise per product. Sign in with Google to start.";
+        ? "बहरागोड़ा मार्केट पार्टनर पोर्टल में आपका स्वागत है। एडमिन अप्रूवल के बाद आपको 6 अंकों का स्पॉन्सर कोड मिलेगा। पहले 5 प्रोडक्ट फ्री हैं और उसके बाद हर प्रोडक्ट पर पच्चीस पैसे कमीशन मिलती है।"
+        : "Welcome to Baharagora Market Partner Portal. After admin approval you get a 6-digit sponsor code. First 5 products are free, then earn 25 paise per product.";
     } else if (page === "profile") {
       txt = this.lang === "hi"
-        ? "कृपया अपना नाम, मोबाइल नंबर और बहरागोड़ा का पता भरें। सेव करने पर आपका 6 अंकों का रेफरल कोड जनरेट हो जाएगा।"
-        : "Please enter your full name, mobile number, and area in Baharagora. Your 6-digit referral code will be generated on save.";
+        ? "कृपया अपना नाम, मोबाइल नंबर और बहरागोड़ा का पता भरें और सेव करें।"
+        : "Please enter your full name, mobile number, and area in Baharagora, then save.";
     } else {
-      const code = (this.doc && this.doc.referralCode) ? this.doc.referralCode.split("").join(" ") : "";
-      txt = this.lang === "hi"
-        ? `आपका 6 अंकों का रेफरल कोड है ${code}.`
-        : `Your 6-digit referral code is ${code}.`;
+      const approved = this.doc && this.doc.isApproved === true;
+      if (!approved) {
+        txt = this.lang === "hi"
+          ? "आपकी पार्टनर रिक्वेस्ट पेंडिंग है। एडमिन अप्रूवल के बाद आपका 6 अंकों का रेफरल कोड दिखेगा।"
+          : "Your partner request is pending admin approval. Your 6-digit referral code will appear once approved.";
+      } else {
+        const code = (this.doc.referralCode || "").split("").join(" ");
+        txt = this.lang === "hi" ? `आपका 6 अंकों का रेफरल कोड है ${code}.` : `Your 6-digit referral code is ${code}.`;
+      }
     }
     const u = new SpeechSynthesisUtterance(txt);
     u.lang = this.lang === "hi" ? "hi-IN" : "en-IN";
@@ -234,6 +275,7 @@ const PRT = {
   },
 
   init() {
+    this.initPWA();
     this.applyLang();
     if (!auth || !db) return;
     const page = document.body.dataset.page;
@@ -264,7 +306,8 @@ const PRT = {
         const hasProfile = snap.exists && snap.data().phone && snap.data().area;
         if (snap.exists) {
           const d = snap.data();
-          if (!d.referralCode && hasProfile) {
+          // Generate 6-digit referral code ONLY AFTER Admin approves!
+          if (d.isApproved === true && !d.referralCode) {
             const code = make6DigitCode();
             try { await db.collection("partners").doc(u.uid).update({ referralCode: code }); } catch (e) {}
             d.referralCode = code;
@@ -281,9 +324,10 @@ const PRT = {
           return;
         }
 
-        if (page === "home" && this.doc && this.doc.isApproved === true && !this.storesListening) {
-          this.storesListening = true;
-          db.collection("stores").where("addedByPartner", "==", u.uid).onSnapshot(sSnap => {
+        // Listen to all stores that used this Partner's 6-digit sponsor code
+        if (page === "home" && this.doc && this.doc.isApproved === true && this.doc.referralCode && this.listeningCode !== this.doc.referralCode) {
+          this.listeningCode = this.doc.referralCode;
+          db.collection("stores").where("partnerReferralCode", "==", this.doc.referralCode).onSnapshot(sSnap => {
             this.myStores = sSnap.docs.map(x => ({ id: x.id, ...x.data() }));
             if (window.onPrtRender) window.onPrtRender();
           }, err => this.toast("Stores Error: " + err.code));
