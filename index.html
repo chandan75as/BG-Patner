@@ -3,318 +3,72 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
 <title>Baharagora Market - Partner Portal</title>
+<style>
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#D97706;--goldl:#FEF3C7;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 6px 20px rgba(30,124,224,.09)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:36px;line-height:1.5}
+.hd{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:12px 15px 16px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(30,124,224,.22)}
+.bl{display:flex;align-items:center;gap:9px}.logo{width:42px;height:42px;border-radius:50%;background:var(--w);overflow:hidden;border:2px solid rgba(255,255,255,.85)}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.acts{display:flex;gap:6px}.tbtn{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:var(--w);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer}.tbtn.w{background:var(--w);color:var(--sky1)}.tbtn.on{background:var(--grn);border-color:var(--grn);color:var(--w)}
+.wrap{max-width:640px;margin:0 auto;padding:16px 13px}
+.hero{background:linear-gradient(145deg,#0F172A 0%,#1E3A8A 55%,#1E7CE0 100%);color:var(--w);border-radius:24px;padding:24px 18px;text-align:center;margin-bottom:14px;box-shadow:0 14px 32px rgba(30,124,224,.24)}
+.hero-logo{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;border:3px solid rgba(255,255,255,.88);background:var(--w);overflow:hidden}.hero-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#E0F2FE;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.htt{font-size:21px;font-weight:800;line-height:1.25;margin-bottom:8px}.hsub{font-size:13px;color:rgba(255,255,255,.88);max-width:440px;margin:0 auto 16px}
+.gbtn{width:100%;background:var(--w);color:var(--txt);border:none;border-radius:14px;padding:13px;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:20px;padding:17px;box-shadow:var(--sh);margin-bottom:14px}
+.h2{font-size:16px;font-weight:800;margin-bottom:10px}
+.fgrid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:520px){.fgrid{grid-template-columns:1fr 1fr}}
+.fitem{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start}
+.fico{width:36px;height:36px;border-radius:10px;background:var(--skyl);color:var(--sky1);display:flex;align-items:center;justify-content:center;flex-shrink:0}.fico.g{background:var(--grnl);color:var(--grnd)}.fico.au{background:var(--goldl);color:var(--gold)}
+.step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);font-size:13px;font-weight:700}.step:last-child{border-bottom:none}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--sky1);color:var(--w);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:700;display:none;z-index:100}
+</style>
+</head>
+<body data-page="login">
+<header class="hd">
+  <div class="bl"><div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div><div style="font-size:15.5px;font-weight:800">BG Market Partner</div></div>
+  <div class="acts">
+    <button type="button" class="tbtn" id="spkBtn" onclick="PRT.speakPage()">सुनें</button>
+    <button type="button" class="tbtn w" id="langBtn" onclick="PRT.toggleLang()">English</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
+    <span class="pill" data-i18n="heroPill">Baharagora Market Partner Program</span>
+    <h1 class="htt" data-i18n="heroTitle">बहरागोड़ा की दुकानों को ऑनलाइन लाएं और कमाई करें</h1>
+    <p class="hsub" data-i18n="heroSub">अपने क्षेत्र के दुकानदारों को जोड़ें, उनके प्रोडक्ट्स लिस्ट करें और हर नए प्रोडक्ट पर सीधी कमीशन पाएं।</p>
+    <button type="button" class="gbtn" onclick="PRT.loginGoogle()">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg>
+      <span data-i18n="loginBtn">Google से लॉगिन करें (Start Now)</span>
+    </button>
+  </section>
+
+  <section class="card">
+    <h2 class="h2" data-i18n="benTitle">पार्टनर बनने के फायदे</h2>
+    <div class="fgrid">
+      <div class="fitem"><div class="fico g"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben1T">पहले 5 प्रोडक्ट FREE</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben1D">हर नई दुकान के पहले 5 प्रोडक्ट बिना किसी शुल्क के जोड़ें।</div></div></div>
+      <div class="fitem"><div class="fico au"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben2T">₹0.25 प्रति प्रोडक्ट कमाई</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben2D">5 प्रोडक्ट के बाद हर नए प्रोडक्ट पर ₹0.25 कमीशन जुड़ती है।</div></div></div>
+      <div class="fitem"><div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben3T">6-अंकों का रेफरल कोड</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben3D">रजिस्टर करते ही आपका पर्सनल 6-digit कोड मिल जाएगा।</div></div></div>
+      <div class="fitem"><div class="fico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div style="font-size:13.5px;font-weight:800" data-i18n="ben4T">सुरक्षित एडमिन अप्रूवल</div><div style="font-size:11.5px;color:var(--mut)" data-i18n="ben4D">आपकी जानकारी और दुकान को एडमिन वेरिफाई करके लाइव करता है।</div></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="h2" data-i18n="stepTitle">कैसे शुरू करें? (3 आसान स्टेप्स)</h2>
+    <div class="step"><div class="snum">1</div><span data-i18n="step1">Google से लॉगिन करें और अपनी प्रोफाइल जानकारी भरें।</span></div>
+    <div class="step"><div class="snum">2</div><span data-i18n="step2">आपका 6-अंकों का यूनिक Referral Code जनरेट होगा।</span></div>
+    <div class="step"><div class="snum">3</div><span data-i18n="step3">Admin Approval के बाद दुकान और प्रोडक्ट जोड़कर कमाई शुरू करें।</span></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<style>
-:root{
-  --sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--skym:#93C5FD;
-  --grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;
-  --gold:#D97706;--goldl:#FEF3C7;
-  --dng:#DC2626;--dngt:#FEF2F2;
-  --bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;
-  --sh:0 6px 20px rgba(30,124,224,.09)
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:44px;line-height:1.5}
-
-/* Curved Sky-Blue Header */
-.hd{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 16px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(30,124,224,.22)}
-.bl{display:flex;align-items:center;gap:10px}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--w);overflow:hidden;border:2px solid rgba(255,255,255,.88);flex-shrink:0}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
-.out-btn{background:var(--w);color:var(--dng);border:none;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:none}
-
-.wrap{max-width:640px;margin:0 auto;padding:16px 13px}
-
-/* Stylish Landing Hero */
-.hero-card{
-  background:linear-gradient(145deg,#0F172A 0%,#1E3A8A 55%,#1E7CE0 100%);
-  color:var(--w);border-radius:24px;padding:24px 18px;text-align:center;
-  margin-bottom:14px;box-shadow:0 14px 32px rgba(30,124,224,.24);position:relative;overflow:hidden
-}
-.hero-logo{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:var(--w);overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.hero-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#E0F2FE;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px}
-.hero-tt{font-size:22px;font-weight:800;line-height:1.25;margin-bottom:8px;letter-spacing:-.2px}
-.hero-sub{font-size:13px;color:rgba(255,255,255,.88);max-width:440px;margin:0 auto 16px}
-
-/* Info / Feature Grid */
-.card{background:var(--w);border:1px solid var(--bd);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-bottom:14px}
-.h2{font-size:16px;font-weight:800;margin-bottom:6px;color:var(--txt)}
-.sub{font-size:12.5px;color:var(--mut);margin-bottom:14px;line-height:1.55}
-
-.feat-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
-@media(min-width:520px){.feat-grid{grid-template-columns:1fr 1fr}}
-.feat-item{background:var(--bg);border:1px solid var(--bd);border-radius:15px;padding:12px;display:flex;align-items:flex-start;gap:11px}
-.feat-ico{width:38px;height:38px;border-radius:11px;background:var(--skyl);color:var(--sky1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.feat-ico.grn{background:var(--grnl);color:var(--grnd)}
-.feat-ico.gold{background:var(--goldl);color:var(--gold)}
-.feat-tt{font-size:13.5px;font-weight:800;color:var(--txt);margin-bottom:2px}
-.feat-ds{font-size:11.8px;color:var(--mut);line-height:1.4}
-
-.step-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd)}
-.step-row:last-child{border-bottom:none;padding-bottom:0}
-.step-num{width:24px;height:24px;border-radius:50%;background:var(--sky1);color:var(--w);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-
-/* Referral Code Card */
-.ref-box{
-  background:linear-gradient(135deg,#0F172A,#1E3A8A);
-  color:var(--w);border-radius:18px;padding:16px;margin-bottom:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  box-shadow:0 10px 24px rgba(15,23,42,.18)
-}
-.ref-lbl{font-size:11px;font-weight:700;color:#93C5FD;text-transform:uppercase;letter-spacing:.5px}
-.ref-code{font-size:26px;font-weight:800;letter-spacing:4px;color:#FFFFFF;margin-top:2px}
-.ref-acts{display:flex;gap:7px}
-.ref-btn{border:none;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
-.ref-btn.copy{background:var(--w);color:var(--sky1)}
-.ref-btn.wa{background:var(--grn);color:var(--w)}
-
-/* Form Controls */
-.fg{margin-bottom:10px}.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
-.finp{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:11px;font-size:13.5px;background:var(--bg);color:var(--txt);outline:none}.finp:focus{border-color:var(--sky1);background:var(--w)}
-.fg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-
-.btn{width:100%;background:var(--sky1);color:var(--w);border:none;border-radius:13px;padding:13px;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 18px rgba(30,124,224,.24)}
-.btn.grn{background:var(--grn);box-shadow:0 6px 18px rgba(61,184,104,.24)}
-.btn.white{background:var(--w);color:var(--txt);box-shadow:0 6px 18px rgba(0,0,0,.16)}
-.btn:active{transform:scale(.98)}
-
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.stat{background:var(--w);border:1px solid var(--bd);border-radius:15px;padding:12px 8px;text-align:center;box-shadow:var(--sh)}.sval{font-size:17px;font-weight:800;color:var(--sky1)}.slbl{font-size:11px;color:var(--mut);font-weight:700;margin-top:2px}
-.st-item{padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:13px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--skyl);color:var(--sky1)}.pill.gold{background:var(--goldl);color:var(--gold)}.pill.grn{background:var(--grnl);color:var(--grnd)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;display:none;z-index:100;white-space:nowrap}
-</style>
-</head>
-<body>
-<header class="hd">
-  <div class="bl">
-    <div class="logo"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
-    <div><div style="font-size:16px;font-weight:800">BG Market Partner</div><div style="font-size:11px;opacity:.9">Store Onboarding &amp; Earning Portal</div></div>
-  </div>
-  <button class="out-btn" id="outBtn" onclick="auth.signOut()">Logout</button>
-</header>
-
-<main class="wrap" id="app"></main>
-<div class="toast" id="toast"></div>
-
-<script>
-const firebaseConfig={apiKey:"AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",authDomain:"baharagora-market.firebaseapp.com",projectId:"baharagora-market",storageBucket:"baharagora-market.firebasestorage.app",messagingSenderId:"880763988361",appId:"1:880763988361:web:987f88ff6ee4acba955958",measurementId:"G-7J2D6YGGJY"};
-if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600);};
-const make6DigitCode=()=>String(Math.floor(100000+Math.random()*900000));
-
-let curUser=null,partnerDoc=null,myStores=[];
-
-auth.onAuthStateChanged(u=>{
-  curUser=u;
-  document.getElementById("outBtn").style.display=u?"block":"none";
-  if(!u){renderLanding();return;}
-  db.collection("partners").doc(u.uid).onSnapshot(async doc=>{
-    if(doc.exists){
-      const d=doc.data();
-      // Auto-generate 6-digit referral code if missing
-      if(!d.referralCode){
-        const code=make6DigitCode();
-        await db.collection("partners").doc(u.uid).update({referralCode:code});
-        d.referralCode=code;
-      }
-      partnerDoc={id:doc.id,...d};
-    }else{
-      partnerDoc=null;
-    }
-    if(!partnerDoc)renderRegister();
-    else if(partnerDoc.isApproved!==true)renderPending();
-    else{loadMyStores();renderDashboard();}
-  });
-});
-
-function copyRefCode(code){
-  navigator.clipboard.writeText(code).then(()=>toast("Referral Code Copied: "+code));
-}
-
-function renderLanding(){
-  app.innerHTML=`
-    <section class="hero-card">
-      <div class="hero-logo"><img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market"/></div>
-      <span class="hero-pill">Baharagora Market Partner Program</span>
-      <h1 class="hero-tt">बहरागोड़ा की दुकानों को ऑनलाइन लाएं और कमाई करें</h1>
-      <p class="hero-sub">अपने क्षेत्र के दुकानदारों को जोड़ें, उनके प्रोडक्ट्स लिस्ट करें और हर नए प्रोडक्ट पर सीधी कमीशन पाएं।</p>
-      <button class="btn white" onclick="auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())">
-        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.88 0 10.37s.37 2.92 1.01 4.2l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/></svg>
-        <span>Google से लॉगिन करें (Start Now)</span>
-      </button>
-    </section>
-
-    <section class="card">
-      <h2 class="h2">पार्टनर बनने के फायदे (Partner Benefits)</h2>
-      <p class="sub">इस पोर्टल के ज़रिए आप आसानी से दुकानदार जोड़ सकते हैं और मोबाइल से अपना काम ट्रैक कर सकते हैं:</p>
-      <div class="feat-grid">
-        <div class="feat-item">
-          <div class="feat-ico grn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <div><div class="feat-tt">पहले 5 प्रोडक्ट FREE</div><div class="feat-ds">हर नई दुकान के पहले 5 प्रोडक्ट आप बिना किसी शुल्क के जोड़ सकते हैं।</div></div>
-        </div>
-        <div class="feat-item">
-          <div class="feat-ico gold"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-          <div><div class="feat-tt">₹0.25 प्रति प्रोडक्ट कमाई</div><div class="feat-ds">5 प्रोडक्ट के बाद हर अतिरिक्त प्रोडक्ट पर दुकानदार से ₹0.25 कमीशन सीधे जुड़ती है।</div></div>
-        </div>
-        <div class="feat-item">
-          <div class="feat-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg></div>
-          <div><div class="feat-tt">यूनिक 6-अंकों का रेफरल कोड</div><div class="feat-ds">लॉगिन करते ही आपको अपना पर्सनल 6-digit Referral Code मिल जाएगा।</div></div>
-        </div>
-        <div class="feat-item">
-          <div class="feat-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <div><div class="feat-tt">एडमिन द्वारा सुरक्षित अप्रूवल</div><div class="feat-ds">हर नई दुकान और पार्टनर अकाउंट को बहरागोड़ा मार्केट एडमिन वेरिफाई करता है।</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 class="h2">कैसे शुरू करें? (3 आसान स्टेप्स)</h2>
-      <div class="step-row"><div class="step-num">1</div><div><strong style="font-size:13px">Google से लॉगिन और रजिस्ट्रेशन</strong><div style="font-size:12px;color:var(--mut)">अपना नाम, 10-अंकों का मोबाइल नंबर और बहरागोड़ा का क्षेत्र (Area) भरें।</div></div></div>
-      <div class="step-row"><div class="step-num">2</div><div><strong style="font-size:13px">अपना 6-Digit Referral Code पाएं</strong><div style="font-size:12px;color:var(--mut)">रजिस्टर होते ही आपका कोड जनरेट हो जाएगा जिसे आप कॉपी या WhatsApp कर सकते हैं।</div></div></div>
-      <div class="step-row"><div class="step-num">3</div><div><strong style="font-size:13px">Admin Approval के बाद काम शुरू</strong><div style="font-size:12px;color:var(--mut)">एडमिन अप्रूव करते ही आप दुकानें और प्रोडक्ट्स जोड़कर कमाई शुरू कर सकते हैं।</div></div></div>
-    </section>
-  `;
-}
-
-function renderRegister(){
-  app.innerHTML=`<div class="card">
-    <h2 class="h2">Partner Approval Request</h2>
-    <p class="sub">Apni jaankari bharein. Submit karte hi aapka <strong>6-digit Referral Code</strong> generate ho jayega aur request Admin approval ke liye bhej di jayegi.</p>
-    <form onsubmit="submitPartnerReq(event)">
-      <div class="fg"><label class="fl">Full Name *</label><input id="pName" class="finp" value="${esc(curUser.displayName||"")}" required/></div>
-      <div class="fg"><label class="fl">Mobile Number (10 Digits) *</label><input id="pPhone" type="tel" maxlength="10" pattern="[0-9]{10}" class="finp" required/></div>
-      <div class="fg"><label class="fl">Area / Village in Baharagora *</label><input id="pArea" class="finp" placeholder="e.g. Main Market, Station Road" required/></div>
-      <button type="submit" class="btn grn">Generate Referral Code &amp; Send Request</button>
-    </form>
-  </div>`;
-}
-
-async function submitPartnerReq(e){
-  e.preventDefault();
-  const refCode=make6DigitCode();
-  await db.collection("partners").doc(curUser.uid).set({
-    uid:curUser.uid,name:pName.value.trim(),email:curUser.email||"",phone:pPhone.value.trim(),area:pArea.value.trim(),
-    referralCode:refCode,isApproved:false,status:"pending",storesAdded:0,paidProductsAdded:0,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-  toast("Request bhej di gayi! Code: "+refCode);
-}
-
-function renderPending(){
-  const code=partnerDoc.referralCode||"------";
-  app.innerHTML=`
-    <div class="ref-box">
-      <div><div class="ref-lbl">Your 6-Digit Referral Code</div><div class="ref-code">${esc(code)}</div></div>
-      <div class="ref-acts">
-        <button type="button" class="ref-btn copy" onclick="copyRefCode('${esc(code)}')">Copy</button>
-        <a class="ref-btn wa" href="https://wa.me/?text=${encodeURIComponent("Baharagora Market Partner Referral Code: "+code)}" target="_blank">Share</a>
-      </div>
-    </div>
-    <div class="card" style="text-align:center;padding:24px 18px;border:1.5px solid #FCD34D;background:#FFFDF5">
-      <span class="pill gold">Approval Pending</span>
-      <h2 class="h2" style="margin-top:10px">Admin Approval Baaki Hai</h2>
-      <p class="sub" style="margin-bottom:0">Namaste <strong>${esc(partnerDoc.name)}</strong>! Aapki partner request Admin Panel (Users &gt; Partners) mein bhej di gayi hai. Approve hote hi aapka store onboarding dashboard apne aap khul jayega.</p>
-    </div>`;
-}
-
-function loadMyStores(){
-  db.collection("stores").where("addedByPartner","==",curUser.uid).onSnapshot(snap=>{
-    myStores=snap.docs.map(d=>({id:d.id,...d.data()}));
-    if(partnerDoc&&partnerDoc.isApproved===true)renderDashboard();
-  });
-}
-
-function renderDashboard(){
-  const paid=Number(partnerDoc.paidProductsAdded||0),due=(paid*0.25).toFixed(2);
-  const code=partnerDoc.referralCode||"------";
-  app.innerHTML=`
-    <div class="ref-box">
-      <div><div class="ref-lbl">Your 6-Digit Referral Code</div><div class="ref-code">${esc(code)}</div></div>
-      <div class="ref-acts">
-        <button type="button" class="ref-btn copy" onclick="copyRefCode('${esc(code)}')">Copy</button>
-        <a class="ref-btn wa" href="https://wa.me/?text=${encodeURIComponent("Baharagora Market par apni dukaan online jodein! Mera Referral Code: "+code)}" target="_blank">Share</a>
-      </div>
-    </div>
-
-    <div class="stat-row">
-      <div class="stat"><div class="sval">${myStores.length}</div><div class="slbl">Stores Added</div></div>
-      <div class="stat"><div class="sval">${paid}</div><div class="slbl">Paid Prods</div></div>
-      <div class="stat"><div class="sval">Rs. ${due}</div><div class="slbl">Rs. 0.25/Prod</div></div>
-    </div>
-
-    <div class="card">
-      <h2 class="h2">1. Add New Store</h2>
-      <p class="sub">Dukaan add karne ke baad Admin approval ke baad hi woh customer ko dikhegi.</p>
-      <form onsubmit="partnerAddStore(event)">
-        <div class="fg"><label class="fl">Store Name *</label><input id="psName" class="finp" required/></div>
-        <div class="fg2">
-          <div class="fg"><label class="fl">Category</label><select id="psCat" class="finp"><option value="Grocery">Grocery</option><option value="Restaurant">Hotel &amp; Restaurant</option><option value="Bakery">Bakery</option><option value="Beverages">Water &amp; Drinks</option><option value="Pharmacy">Medical</option><option value="Fresh">Fresh</option><option value="Electronics">Electronics</option></select></div>
-          <div class="fg"><label class="fl">Owner Phone *</label><input id="psPhone" type="tel" maxlength="10" class="finp" required/></div>
-        </div>
-        <div class="fg2">
-          <div class="fg"><label class="fl">Area *</label><input id="psArea" class="finp" required/></div>
-          <div class="fg"><label class="fl">Logo URL (Optional)</label><input id="psLogo" type="url" class="finp" placeholder="https://..."/></div>
-        </div>
-        <button type="submit" class="btn">Add Store (Pending Admin Approval)</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h2 class="h2">2. Add Product to Store (First 5 Free, then Rs. 0.25)</h2>
-      ${myStores.length?`<form onsubmit="partnerAddProduct(event)">
-        <div class="fg"><label class="fl">Select Store *</label><select id="ppStore" class="finp">${myStores.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${(s.products||[]).length} prods)</option>`).join("")}</select></div>
-        <div class="fg"><label class="fl">Product Name *</label><input id="ppName" class="finp" required/></div>
-        <div class="fg2">
-          <div class="fg"><label class="fl">Price (Rs.) *</label><input id="ppPrice" type="number" min="1" class="finp" required/></div>
-          <div class="fg"><label class="fl">Unit (e.g. 1 kg, 1 pc) *</label><input id="ppUnit" class="finp" required/></div>
-        </div>
-        <div class="fg"><label class="fl">Image URL (Optional)</label><input id="ppImg" type="url" class="finp" placeholder="https://..."/></div>
-        <button type="submit" class="btn grn">Add Product</button>
-      </form>`:`<div style="font-size:12.5px;color:var(--mut)">Pehle upar se kam se kam 1 dukaan add karein.</div>`}
-    </div>
-
-    <div class="card">
-      <h2 class="h2">My Added Stores (${myStores.length})</h2>
-      ${myStores.length?myStores.map(s=>`<div class="st-item">
-        <div><strong style="font-size:13.5px">${esc(s.name)}</strong><div style="font-size:11.5px;color:var(--mut)">${esc(s.category)} • ${(s.products||[]).length} products</div></div>
-        <span class="pill ${s.isApproved?"grn":"gold"}">${s.isApproved?"Live":"Pending"}</span>
-      </div>`).join(""):`<div style="font-size:12.5px;color:var(--mut)">Abhi koi dukaan add nahi ki gayi hai.</div>`}
-    </div>`;
-}
-
-async function partnerAddStore(e){
-  e.preventDefault();
-  const sid="prt-"+Date.now();
-  await db.collection("stores").doc(sid).set({
-    id:sid,uid:sid,addedByPartner:curUser.uid,partnerName:partnerDoc.name,partnerReferralCode:partnerDoc.referralCode||"",
-    name:psName.value.trim(),category:psCat.value,phone:psPhone.value.trim(),area:psArea.value.trim(),logo:psLogo.value.trim(),
-    time:"45 mins",minOrder:0,isApproved:false,status:"pending",isSuspended:false,products:[],
-    createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  await db.collection("partners").doc(curUser.uid).update({storesAdded:firebase.firestore.FieldValue.increment(1)});
-  toast("Store Admin Approval ke liye bheja gaya!");
-}
-
-async function partnerAddProduct(e){
-  e.preventDefault();
-  const sid=ppStore.value,st=myStores.find(x=>x.id===sid);if(!st)return;
-  const existing=Array.isArray(st.products)?st.products:[];
-  const isPaidSlot=existing.length>=5;
-  const prod={id:"prd-"+Date.now(),name:ppName.value.trim(),price:Number(ppPrice.value||0),unit:ppUnit.value.trim(),image:ppImg.value.trim(),addedByPartner:curUser.uid,partnerFeeDue:isPaidSlot?0.25:0,bazaar:false};
-  await db.collection("stores").doc(sid).update({products:[prod,...existing],updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  if(isPaidSlot){
-    await db.collection("partners").doc(curUser.uid).update({paidProductsAdded:firebase.firestore.FieldValue.increment(1)});
-    toast("Product added! (Rs. 0.25 partner fee logged)");
-  }else{
-    toast(`Product added FREE (${existing.length+1}/5)`);
-  }
-}
-</script>
+<script src="partner.js?v=1"></script>
 </body>
 </html>
