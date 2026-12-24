@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta name="theme-color" content="#1E7CE0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><link rel="manifest" href="manifest.json"/><link rel="apple-touch-icon" href="https://iili.io/oIW0Ilj.png"/>
 <title>Profile - BG Market Partner</title>
 <style>
 :root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.08)}
@@ -48,15 +49,17 @@ a{text-decoration:none;color:inherit}
 </main>
 
 <div class="toast" id="toast"></div>
+
+<!-- Bottom Nav: HOME on LEFT, PROFILE on RIGHT -->
 <nav class="bnav"><div class="bni">
-  <a href="profile.html" class="nbtn a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProfile">प्रोफाइल</span></a>
   <a href="home.html" class="nbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="navHome">होम</span></a>
+  <a href="profile.html" class="nbtn a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProfile">प्रोफाइल</span></a>
 </div></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="partner.js?v=1"></script>
+<script src="partner.js?v=3"></script>
 <script>
 window.onPrtRender = function() {
   const d = PRT.doc || {}, u = PRT.user || {};
@@ -72,25 +75,25 @@ async function savePartnerProfile(e) {
   if (!PRT.user) return;
   pfSaveBtn.disabled = true;
   const ex = PRT.doc || {};
-  const code = ex.referralCode || make6DigitCode();
+  const payload = {
+    uid: PRT.user.uid,
+    email: PRT.user.email || "",
+    name: pfName.value.trim(),
+    phone: pfPhone.value.trim(),
+    whatsapp: pfWa.value.trim() || pfPhone.value.trim(),
+    area: pfArea.value.trim(),
+    upiId: pfUpi.value.trim(),
+    isApproved: ex.isApproved === true ? true : false,
+    status: ex.isApproved === true ? "active" : "pending",
+    storesAdded: Number(ex.storesAdded || 0),
+    paidProductsAdded: Number(ex.paidProductsAdded || 0),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  if (ex.referralCode) payload.referralCode = ex.referralCode;
   try {
-    await db.collection("partners").doc(PRT.user.uid).set({
-      uid: PRT.user.uid,
-      email: PRT.user.email || "",
-      name: pfName.value.trim(),
-      phone: pfPhone.value.trim(),
-      whatsapp: pfWa.value.trim() || pfPhone.value.trim(),
-      area: pfArea.value.trim(),
-      upiId: pfUpi.value.trim(),
-      referralCode: code,
-      isApproved: ex.isApproved === true ? true : false,
-      status: ex.isApproved === true ? "active" : "pending",
-      storesAdded: Number(ex.storesAdded || 0),
-      paidProductsAdded: Number(ex.paidProductsAdded || 0),
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-    PRT.toast("Profile Saved! Code: " + code);
-    setTimeout(() => { window.location.replace("home.html"); }, 600);
+    await db.collection("partners").doc(PRT.user.uid).set(payload, { merge: true });
+    PRT.toast("Profile Saved!");
+    setTimeout(() => { window.location.replace("home.html"); }, 500);
   } catch (err) {
     pfSaveBtn.disabled = false;
     alert(err.message);
